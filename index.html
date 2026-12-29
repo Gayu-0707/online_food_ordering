@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="FoodieHub online food ordering website">
+
+    <title>FoodieHub | Online Food Ordering</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+
+        <nav>
+
+            <a href="#home" class="logo">
+                Foodie<span>Hub.</span>
+            </a>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+
+                <li>
+                    <a href="#cart" class="cart-link">
+                        Cart (<output id="cart-count">0</output>)
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="subtitle">WELCOME TO FOODIEHUB</p>
+
+                <h1>
+                    Delicious Food,
+                    <span>Made for You.</span>
+                </h1>
+
+                <p>
+                    Discover delicious meals, refreshing beverages
+                    and your favourite snacks in one place.
+                </p>
+
+                <a href="#menu" class="btn">
+                    Explore Our Menu
+                </a>
+
+            </div>
+
+            <div class="hero-food" aria-hidden="true">
+                🍕
+            </div>
+
+        </section>
+
+
+        <!-- Menu and Cart -->
+
+        <div class="container ordering-layout">
+
+            <section id="menu">
+
+                <h2 class="section-title">Explore Our Menu</h2>
+
+                <p class="description">
+                    Choose your favourites from our delicious menu.
+                </p>
+
+
+                <!-- Search Box -->
+
+                <label for="search-food">Search Food</label>
+
+                <input type="search"
+                       id="search-food"
+                       placeholder="Search your favourite food...">
+
+
+                <!-- Category Filters -->
+
+                <div class="categories">
+
+                    <button type="button"
+                            class="category-btn active"
+                            data-category="All">
+                        All Items
+                    </button>
+
+                    <button type="button"
+                            class="category-btn"
+                            data-category="Pizza">
+                        Pizza
+                    </button>
+
+                    <button type="button"
+                            class="category-btn"
+                            data-category="Burgers">
+                        Burgers
+                    </button>
+
+                    <button type="button"
+                            class="category-btn"
+                            data-category="Snacks">
+                        Snacks
+                    </button>
+
+                    <button type="button"
+                            class="category-btn"
+                            data-category="Beverages">
+                        Beverages
+                    </button>
+
+                </div>
+
+
+                <!-- Dynamic Food Menu -->
+
+                <div id="food-menu" class="food-grid"></div>
+
+                <p id="no-results" hidden>
+                    No matching food items found.
+                </p>
+
+            </section>
+
+
+            <!-- Shopping Cart -->
+
+            <aside id="cart" class="cart-panel">
+
+                <h2>🛒 Your Cart</h2>
+
+                <p class="description">
+                    Review your selected items.
+                </p>
+
+                <div id="cart-items"></div>
+
+                <p id="empty-cart">
+                    Your cart is empty.
+                </p>
+
+                <div class="cart-summary">
+
+                    <div class="summary-row">
+
+                        <span>Subtotal</span>
+
+                        <output id="subtotal">₹0</output>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>Delivery</span>
+
+                        <span>Free</span>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-row total">
+
+                        <strong>Total Amount</strong>
+
+                        <output id="total-price">₹0</output>
+
+                    </div>
+
+                    <button type="button"
+                            id="order-btn"
+                            class="btn"
+                            disabled>
+                        Place Order
+                    </button>
+
+                    <caption class="demo-note"></caption>
+
+                    <p class="demo-note">
+                        Demo orders only. No payment required.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- Reusable Food Card Template -->
+
+        <template id="food-template">
+
+            <article class="food-card">
+
+                <figure class="food-image">
+
+                    <span class="food-emoji"
+                          aria-hidden="true"></span>
+
+                </figure>
+
+                <div class="food-content">
+
+                    <span class="food-category"></span>
+
+                    <h3 class="food-name"></h3>
+
+                    <p class="food-description"></p>
+
+                    <div class="food-bottom">
+
+                        <strong class="food-price"></strong>
+
+                        <button type="button"
+                                class="add-btn">
+                            + Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </template>
+
+
+        <!-- About Section -->
+
+        <section id="about" class="about-section">
+
+            <h2 class="section-title">About FoodieHub</h2>
+
+            <p>
+                FoodieHub is a sample online food ordering platform
+                designed to provide a simple and convenient
+                food browsing and ordering experience.
+            </p>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <span>🍔</span>
+
+                    <h3>Delicious Choices</h3>
+
+                    <p>Explore a variety of delicious menu items.</p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <span>🛒</span>
+
+                    <h3>Easy Ordering</h3>
+
+                    <p>Add and manage your favourite food items.</p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <span>✅</span>
+
+                    <h3>Simple Checkout</h3>
+
+                    <p>Review your cart and confirm a demo order.</p>
+
+                </article>
+
+            </div>
+
+            <details>
+
+                <summary>How does FoodieHub work?</summary>
+
+                <p>
+                    Browse the menu, add food to your cart,
+                    adjust quantities and place a demonstration order.
+                </p>
+
+            </details>
+
+        </section>
+
+    </main>
+
+
+    <!-- Order Confirmation Popup -->
+
+    <dialog id="order-dialog"
+            aria-labelledby="order-title">
+
+        <div class="success-icon">✓</div>
+
+        <h2 id="order-title">Order Confirmed!</h2>
+
+        <p id="order-message"></p>
+
+        <p>
+            This is a successful demo order.
+            No real food or payment has been requested.
+        </p>
+
+        <form method="dialog">
+
+            <button class="btn">Continue Exploring</button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; <span id="year"></span>
+            FoodieHub. All Rights Reserved.
+        </p>
+
+        <a href="#home">Back to Top ↑</a>
+
+    </footer>
+
+</body>
+
+</html>
